@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>📂 Dosya İndir</h2>
+
+<ul class="list-group">
+    {% for f in files %}
+        <li class="list-group-item">
+            <div>
+                <strong>{{ f.filename }}</strong> - {{ f.description }}<br>
+                Downloads: {{ f.downloads }} {% if f.latest %}| Latest{% endif %}
+            </div>
+            <a href="{{ url_for('download_file', filename=f.filename) }}" class="btn btn-sm btn-outline-success">İndir</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

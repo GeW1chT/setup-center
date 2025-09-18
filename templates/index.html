@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+{% block content %}
+    <!-- Yükleme Formu -->
+    <form action="/upload" method="POST" enctype="multipart/form-data" class="mb-4">
+        <div class="mb-3">
+            <label for="file" class="form-label">Yeni Dosya Yükle</label>
+            <input type="file" name="file" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Yükle</button>
+    </form>
+
+    <!-- Güncel Dosya -->
+    {% if latest %}
+        <div class="alert alert-success">
+            <p>📂 Son Yüklenen: <strong>{{ latest }}</strong></p>
+            <a href="/latest" class="btn btn-success w-100">👉 Güncel Dosyayı İndir</a>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            Henüz yüklenmiş dosya bulunmuyor.
+        </div>
+    {% endif %}
+
+    <!-- Tüm Dosyalar -->
+    <h4 class="mt-4">📜 Tüm Dosyalar</h4>
+    <ul class="list-group">
+        {% for f in files %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                {{ f }}
+                <a href="/files/{{ f }}" class="btn btn-sm btn-outline-primary">İndir</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}
